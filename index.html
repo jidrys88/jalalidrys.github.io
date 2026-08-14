@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jalal Idrys</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #0d9488;
+      --teal-light: #ccfbf1;
+      --teal-dark:  #0f766e;
+      --slate:      #1e293b;
+      --muted:      #64748b;
+      --border:     #e2e8f0;
+      --bg:         #f8fafc;
+      --white:      #ffffff;
+      --radius:     10px;
+    }
+
+    body.dark {
+      --teal:       #2dd4bf;
+      --teal-light: #0f2e2b;
+      --teal-dark:  #5eead4;
+      --slate:      #e2e8f0;
+      --muted:      #94a3b8;
+      --border:     #1e293b;
+      --bg:         #0f172a;
+      --white:      #1e293b;
+    }
+    body.dark .hero {
+      background: linear-gradient(135deg, #0a3d38 0%, #134e4a 100%);
+    }
+    body.dark footer {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--slate); min-height: 100vh; transition: background .3s, color .3s; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+      color: white; padding: 48px 0 56px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-inner {
+      display: flex; align-items: center; gap: 36px;
+      max-width: 1100px; width: 100%; padding: 0 24px;
+    }
+    .hero-text { text-align: left; }
+    .hero-contacts { align-items: flex-start; }
+    .hero-photo {
+      width: 130px; height: 130px; border-radius: 50%;
+      object-fit: cover; object-position: top center;
+      border: 4px solid rgba(255,255,255,0.6); flex-shrink: 0;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    .hero-text h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; letter-spacing: -0.5px; line-height: 1.1; }
+    .hero-text .subtitle { margin-top: 8px; font-size: 1rem; font-weight: 500; opacity: 0.88; letter-spacing: 0.3px; }
+    .hero-contacts {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hero-contacts a, .hero-contacts span {
+      color: white; text-decoration: none; font-size: 0.875rem;
+      display: flex; align-items: center; gap: 10px; opacity: 0.92; transition: opacity .2s;
+    }
+    .hero-contacts a:hover { opacity: 1; text-decoration: underline; }
+
+
+    /* LAYOUT */
+    .layout {
+      display: grid; grid-template-columns: 1fr;
+      max-width: 1100px; margin: 0 auto; padding: 32px 24px; align-items: start;
+    }
+
+    /* SIDEBAR */
+    .sidebar { padding-right: 24px; display: flex; flex-direction: column; gap: 24px; }
+
+    .card { background: var(--white); border-radius: var(--radius); padding: 22px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+    .card-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--teal-dark); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Skills as tags */
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: var(--teal-light); color: var(--teal-dark);
+      border-radius: 7px; padding: 6px 12px;
+      font-size: 0.8rem; font-weight: 500;
+    }
+
+    /* Language bars (keep for languages only) */
+    .lang-item { margin-bottom: 10px; }
+    .lang-label { font-size: 0.82rem; font-weight: 500; color: var(--slate); margin-bottom: 5px; }
+    .lang-track { background: var(--teal-light); border-radius: 99px; height: 10px; overflow: hidden; }
+    .lang-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-dark), var(--teal));
+      border-radius: 99px; width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Hard Skills groups */
+    .hardskills-list { display: flex; flex-direction: column; gap: 16px; }
+    .hardskills-group:last-child { margin-bottom: 0; }
+    .hardskills-label {
+      font-size: 0.83rem; font-weight: 600; color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    /* Badge tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      background: var(--teal-light); color: var(--teal-dark);
+      border-radius: 6px; padding: 4px 10px; font-size: 0.76rem; font-weight: 500;
+    }
+
+    /* MAIN */
+    .main { display: flex; flex-direction: column; gap: 24px; }
+    .section-card { background: var(--white); border-radius: var(--radius); padding: 26px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+    .section-heading {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--teal-dark); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-heading i {
+      font-size: 1.1rem;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item { position: relative; padding-left: 22px; padding-bottom: 24px; border-left: 2px solid var(--border); }
+    .tl-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .tl-dot {
+      position: absolute; left: -6px; top: 5px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--teal); border: 2px solid white; box-shadow: 0 0 0 2px var(--teal);
+    }
+    .tl-title { font-size: 0.95rem; font-weight: 600; color: var(--slate); }
+    .tl-org { font-size: 0.82rem; color: var(--teal-dark); font-weight: 500; margin-top: 2px; }
+    .tl-date { font-size: 0.78rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+    .tl-desc { font-size: 0.83rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+
+    /* Project list */
+    .project-list { display: flex; flex-direction: column; gap: 22px; }
+    .project-item { padding-left: 16px; border-left: 3px solid var(--teal); }
+    .project-title { font-size: 0.95rem; font-weight: 600; color: var(--slate); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .project-title i { color: var(--teal-dark); font-size: 0.85rem; }
+    .project-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+
+    /* Contact section */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.88rem; color: var(--slate);
+    }
+    .contact-item a { color: var(--slate); text-decoration: none; }
+    .contact-item a:hover { color: var(--teal-dark); text-decoration: underline; }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--teal-light); color: var(--teal-dark);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.95rem;
+    }
+
+    /* Contact form */
+    .contact-form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--slate); }
+    .form-group input, .form-group textarea {
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--slate);
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; resize: vertical; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--teal);
+    }
+    .btn-send {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal); color: white; border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600;
+      padding: 10px 22px; border-radius: 99px; transition: background .2s, transform .15s;
+    }
+    .btn-send:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .form-status { font-size: 0.82rem; color: var(--teal-dark); margin-top: 4px; }
+    .contact-links { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    /* Github Section */
+    .github-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 26px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+    .github-inner {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .github-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--slate); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .github-icon i { color: white; font-size: 1.6rem; }
+    .github-info h3 { font-size: 1rem; font-weight: 600; color: var(--slate); margin-bottom: 4px; }
+    .github-info a {
+      color: var(--teal-dark); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      transition: color .2s;
+    }
+    .github-info a:hover { color: var(--teal); text-decoration: underline; }
+    .github-info p { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 24px; font-size: 0.8rem;
+      color: var(--muted); border-top: 1px solid var(--border); background: var(--white);
+    }
+    footer a { color: var(--teal); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 50px 0 36px; }
+      .hero-inner { flex-direction: column; align-items: center; text-align: center; padding: 0 20px; gap: 16px; }
+      .hero-text { text-align: center; }
+      .hero-contacts { align-items: center; }
+      .hero-photo { margin-top: 0; }
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+      .sidebar { padding-right: 0; }
+      .lang-switcher { top: 8px; right: 10px; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      padding: 4px;
+      gap: 2px;
+      transition: background .25s, border-color .25s, box-shadow .25s;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .lang-switcher.scrolled {
+      background: white;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      padding: 6px 14px;
+      border-radius: 24px;
+      transition: all .2s;
+      letter-spacing: 0.5px;
+    }
+    .lang-btn.active {
+      background: white;
+      color: var(--teal-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .lang-btn:hover:not(.active) {
+      color: white;
+      background: rgba(255,255,255,0.25);
+    }
+    .lang-switcher.scrolled .lang-btn {
+      color: var(--muted);
+    }
+    .lang-switcher.scrolled .lang-btn.active {
+      background: var(--teal-dark);
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .lang-switcher.scrolled .lang-btn:hover:not(.active) {
+      color: var(--slate);
+      background: var(--teal-light);
+    }
+    #btn-dark {
+      font-size: 1rem;
+      padding: 4px 10px;
+    }
+
+    /* About text in hero */
+    .hero-about {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-width: 560px;
+      opacity: 0.95;
+    }
+
+    /* NAV MENU */
+    html { scroll-behavior: smooth; }
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 24px;
+    }
+    .nav-link {
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      border: 1.5px solid var(--teal);
+      transition: background .2s, color .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link:hover {
+      background: var(--teal);
+      color: white;
+      transform: translateY(-1px);
+    }
+    [id] { scroll-margin-top: 16px; }
+
+    @media (max-width: 768px) {
+      .navbar { flex-wrap: wrap; gap: 8px; padding: 14px 12px; }
+      .nav-link { padding: 8px 16px; font-size: 0.8rem; }
+    }
+
+    /* RTL / Arabic support */
+    body.rtl { font-family: 'Cairo', 'Inter', sans-serif; }
+    body.rtl .hero-text,
+    body.rtl .hero-contacts { text-align: right; }
+    body.rtl .hero-inner { flex-direction: row-reverse; }
+    body.rtl .hero-contacts a,
+    body.rtl .hero-contacts span { flex-direction: row-reverse; }
+    body.rtl .layout { direction: rtl; }
+    body.rtl .sidebar { padding-right: 0; padding-left: 24px; }
+    body.rtl .card-title,
+    body.rtl .section-heading { flex-direction: row-reverse; }
+    body.rtl .tl-item { padding-left: 0; padding-right: 22px; border-left: none; border-right: 2px solid var(--border); }
+    body.rtl .tl-dot { left: auto; right: -6px; }
+    body.rtl .tl-date { flex-direction: row-reverse; }
+    body.rtl .project-item { padding-left: 0; padding-right: 16px; border-left: none; border-right: 3px solid var(--teal); }
+    body.rtl .project-title { flex-direction: row-reverse; }
+    body.rtl .contact-item { flex-direction: row-reverse; }
+    body.rtl .lang-switcher { left: 18px; right: auto; }
+    @media (max-width: 640px) {
+      body.rtl .lang-switcher { left: 8px; right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="home"></div>
+<div class="lang-switcher">
+  <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+  <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">AR</button>
+  <div style="width:1px;background:rgba(255,255,255,0.3);margin:4px 2px;border-radius:1px;"></div>
+  <button class="lang-btn" onclick="toggleDark()" id="btn-dark" title="Dark / Light Mode">☀️</button>
+</div>
+
+<header class="hero" id="ueber-mich">
+  <div class="hero-inner">
+  <img class="hero-photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCACQAKwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6k1HSAsrnBGWJqobZYMggDj866bXbcrKQBk5Nczrcc/lkBW/CvlKSctD5io7Mgi2znao71r2Hhf7SB8mc1S8L6a0jr8pPrXoWi6YsKLkduaxxNVwfKjGL5jE03wUsTBmUcdK24NIigjOVC474q3NepbjFYmu+KI44iA4B9K5o+0qGnuxHXkMKk4P5VqeFSrzKoJxmuEfxALiQ4bn612HgQ75FJPvmu6WHlGF2TCacrI9W0a3SO2Ug54q/Kf3fXFYaazBp+nvLLLFDDAm+SSRwiRr6ljwB9a8L+LP/AAU5+Ffw1a4t4dbk8T3lo5jni0RVnWFh/CZCQmfYE1yUsPOcrRVz1YNtWij3jUbgRsec+1Yep33yEZr4W8af8FwtIXXJ4NF8Gy3UNu5LPe6gImdB3AQMAfr0rQ0H/gsp4R8QpG+o+GNY0y2d/KaVLqObY3PUYX07c17dDAVLar8UTUw9bflPqnxBfeWSd5GBXJatr+QRXkXgH/gop8N/i7dSwC+vfD4VykcuqRCKGY7tvDgkDn1r1mPRYNTQSQXNvcqQGzFKr8HkHg9K9Sjh+VXmedWU4uzViXQ3bUHBPTPGa9D8I6AH2HB/KuV8M6H9nZRwAK9G8KzpEVzj6V5eYydvdOjDJX1Oz8MaOUjA9K6LyFiix6VmaJex+UuOpq9dXBdc5r5Oom5HtwaSMrXP9W2K4nxAzElSP0rs9RucqwPQ1y+tqsgboTW1GOpnUZweu3G3cCCABXLXd9+/b5q7HxFY74nPeuSuNEeSZj717dGCa1PNqN3PSH+FbXbliOpz0qK5+EgK48vJ+le4ad4bj+zqSBnGelOl8PRseFzXnRnJbHqVMHHseF6V8JvssmQmB9K2G8DMowqH8q9dtvCYcn5R+VWB4OBXGypcXJ3ZzxwMV0PnnxD4DuA5KKRXEeKPhdqF3EfL3A+1fWVx8PxOcFB+VRzfDOMDHlr+VdlCp7PZETy9S0PjzRfhDqUU48wv19K9Ct/DsfgXwxd6rqU4tbHTbd7q5mYcRRopZmP0ANe6y/C9I33+UAevSviH/gvn8eL79nH9hqfR9EfyNc+JGoL4dikCgmK2KmS5Iz0JQBAf9uul15VpKHcqllkU7H5//tM/t0fEX9ub4wSeHPCsM7eFTevb6XpEdwFhmVSVFxcqB+9yPmAb5VyMcivcP2df+CRmmWlnbaj8RNavPEV9PGGm0+E/Z9PX/ZKLywHuao/8EkPgbY+DfBVzq88VtPdzlYFnK7ndgPmO48kdgBgADj1r7x8NQfbnA3AKpxj1rxs3zOpCbw+Gdku3U/VeG+H8PCjGtWjdva/RHmfh39hj4f6Zbwpa6BaW8MKkLFHEEHOQc+vB70ar+xHoOo2Utq1jbz2bZ2QzoroTkHJyPYV9G+HvDAmUM5H07iuuj8BafHpvm73ZyOOePY/WuDCrGzXNztfM+jxCwNP3XBfcfm38Yv8Agkhp/iayEnhLV/8AhF9aiLzRui77eeQ4wJIzxg4HIwc818x+Hfi98Q/2G/jInhvxnp95oes3shcarE4uLa/gQHasLSDG1mPKnlemOc1+zPjDwNBDavPDltg5NeBftk/snaR+2T8BtS0C8s7eXxBYxtcaROy8pOg3AZHIDYwcetfTZXmFfm9jXd3+f/BPks9yXCVaXtqMbL+vwI/2W/j7pv7SfhOW50+K4s9SsdqXVtOmxmO0HzFA6KTnAPPGehFeq2P2yzuVBjJHt2r8/wD/AIJbfGrUtB/aJ8LfDe+tJrN/OmkxA6KLlQrRujoQCxR/vPksB2Ir9SrjwaFn3Bcc+lelirc1mfmjwPLJ26FHw1eTMq71NdTakzwdKl8O+GRhQycfSuit/C4jTha+arUW5aHXCi0jgdcQrnrxmuYugbhyPmHNetar4SSeMjaAT7VhjwOvnklQea1o0mKVFnmOoaE06Hjk9sVkzeC5mclUOPpXtb+BV2g7ADU9v4Kj8oZQE12rTYh4RM0LbWMxjB7Vbtb7zW7Vy2n3O9QAa3dPO2MEkVxJHYnzHRWUy9RWhbyqBkjFc7a3wRsE8VbTVUU9apMvlsjoIJY3PIFTYjfsOK59dbRFznFCeJEDY3VYk0a986RwkBc8V+QP/BzB4oFpf/CTT7nKaaWv7p0ZQyTS5iVQB1DgA89MMa/WqbXYpE5PNfkj/wAHMnh0azrPwY1NFkWSF9ShLg4DKPJfb7d+fpXTho/vU/62NYNOSRZ/YyP9jfCDw/sQRrPCsxKjAyRz1+tfT3g6KR7b5Tl3wxAPIr5d/Z6vGtfgz4dvJnW3t206OZVkcKqIRnJPYVq6n/wVb+EfwhuhBqOsyzeSu03FvEzwyOP4FPf0z0r5WWGq168nTV9T9epYilQoRU2loj7E0VdStyWG/IGFK9D7VvDXNSW18hoJVYAkA9fw/Wvmz9m//gq98NPjvqLp4d1WKWeN9r2tzG0UowcdD169q+i3+NukvZJcZVd2GAUjaPXmvQowVP3JyszKblVtOnFSXkQ67d6pPasH+SNhyD29K4/TdXl03VY5CdpVic9OO9Y3xb/4KDfDj4eTC11fxLo+kswyRc3Cr/PmuI8IftefD/41eIRZeGPEulahdyAiNI5hiYkc7M9SPTrW8KNT2salO7Rz1qsPZSpVLJ9jwf4MfYPCH/BZDwtpcVjaPJqGsz6hbPIhLRLPbusmz0PfHTv1FfrhLokMq5CivyL8B+FV8Y/8Fxvh+qTNbt4fhTUdgyC6Lbz5U9ufl+gJr9dvtACg55r28RUc4wb7f5n5ljUo4icY7XH2WlJCwwAMVpJGqqBxWWNTVf8A9dQ3GuiLvXHJGN9DUuLdCM8Gs+4tUiOeKzLnxGVzzVK58Q7kJ3VpFE86NhrpI2waeLqIgcj8q4jUvFW2QhX5FZsvjd43I3niqcGQ6qRX07XFhG3cCc1vWPiBfK5PUeteO2XiSQ6jIPm2q+K6Wy14yRgBjmuJq1zCFVHoY14E/K1TDU2ZM5wK4a21BzjLHnrWra37OME5FYqepTq3N+51Yqp+asyTxMwlChulQTTGUYqh9kLPnBHPeuqL6iu0dBaa87uq5yTX5af8Fbfh9cfG9tY1CG7vr/TvD2uyywWl3IZY5MFYpVUHPljPQrjKrjPGa/SyBHhnBB6HNfmD+3t4G12P4661bxanNa2E8lzHaoZtkTXbcrAw/wBtckcc4zmuTF15wqUpQ097U+t4UoUq6xMKqu+TT/P12Oe+M/wm+IFn4i+HXhm08aXUHgrUrKeHULaKyi+1M8NqJo4Ek2kgHBX1wCck18/fGv8AZ1v9SstUbw3ofkXekRxLb299M013qmW/eA+YdqYHKgjmvvx1Pi3RtBubUJNrWjXdvqdrG7hUuGVSksJft5kTyoGPALKTxmui+Jtj8O9UvFfUPsOnyY3f8TXT5YJh3xkqQfwZh6E1nRxtWKTik7Xvb1303Pqp5dRm3GpJpO1r+m2ux+Zvg74KeLPhDDaXsl/4fsA9kbt5o3jnn067xkxvs5cKMZ6LjdjB5r6C10/tX6N+zF4F8Yar4n8NJ4e8b3llYmxt9BQX2jx3YHlSs/QBuMEk4Lrn0r1v4lL4H+J2s2ng7w3Ha3cuoskN7fWtm8VrpdqWBlfzGVd0jINiqoPL5JAXn7T+N/wfi+Jf7KGr6FbmGx+0WiR2suwMltJEBJA4Hojoh+greGI9pNc8VffVJ6f189BywfsoNUpNK1lZtXf4L9NT8PfiD8CPiNqPxHE1z4c0/wAQSR3ABM5hlu3jYcSeZIfu7sZG3AHOBnj1j9nL9m3xDP8AHgaXd2FvolnJdQxWnijRbRYZI3O3gZ3AFGJ7BWA54PH2t8OdU8GfGrw/t1+30LTdesi0F/p+oArJp8y8SKsgGGTdkqcg4I4HSrs3hnRPBlnNa+DJbe61iSNo7Y20crWttIwIE0kjKECpndwWZtoAHOa7IYysoqnbTv8A1ocFbLcO5Oom7vp1/wAzzr/gnrD48+GnxNvfiz8RP7B8SeMdc0dNNs9ajsGgmS0jupYFgWENsy6Q+a8igcP3AFfp9feI3gwCwBxk4PAr4T8OeENXPxi8OaV4bCL4U8K+HLewvRNGCZx5hVQPRyAWOP73vX2BrdwbaMIrcIAOepxW7qe2rya2VrHyub4WGHw9F/bk5XfV2aSudIvijf1Y5+tR3GtlyCDXEW2rO8u3n61sWty7ryD0q50rI8VVLo1LvVD/AHutQSah5i9cnFUpUd5B6etPRFQ4IJNZxsiUylqVs0qlhmubvYZUuWGf1rsJCWjIIzWLeWYa4Y4NbKrHZnNWR+Mlt/wWY+KFvKZPt2nyBjllezWt7Rv+C2XxEVwWm03eP4WtRtNfDaWhc8ZBzzUsOn4YjkV9m6dL/n3H7kcP1ZPq/vZ+mXwz/wCC6+qRzrD4i8P6fcZ4EsTGPH4c19i/ssf8FB/A37TF8ukWdz/Y/iQx+amnXTgG6Tu8L9HA7gcjuK/BSON4WAJJWur8I+LNT0W4tHsL65sNR02dbvTbyFyslpOvIKkdM9CO+a4MXk+ExEfchyy6Nfqioe0pSve68z+jz7ZuIUdatBGkXAxXzp/wTp/avf8AbB/Z20/Xbvy08R6U39n61CvGLhAP3gHYOMN+Y7V9EWzvGMEHNfF1KbpycJbo9aNpK4giaDJOK+PP26vgd4h8UeOdd1+x0uS601bGK7E0SgJCYVzLJIxPBAU4AGTkYr7Cvg7jgGs250Btb0+5spRmO+he3bPo6lT/ADrKdGNRWl6nfl2PngqrqQV7pp37M/Oj4Za9Jf20KJLJE8PyyMGAbb2OPfj8a9l8Nabp/ifSympxS3Sx4A8587fw7V8zJLd+CPE1zDs8uazkltCpX5X2OVI9eoPv0rt7z42Xej+BjfWq/aJY2K/Zw2Xc4+6cHJ4/KvDr4d82nU/VsFjkoX7I6T4wePE/Zd1K7ufDeh6VrN3qdolsLOSQWsUR3Es6PtI3YI+uKx7v/gstIng86Fpuh3GueLPKEI0aAFtk4PKtJjZtA53eh6Z4rxvxR8X7zxbp9lHquk+MrZpF+SCHQppptpb1GVwQOmScYqD4YeE/BXgHXNT1XQrH4ralrGoIxn0608JzRvbs20li54I+Uj2zXpYahShbf8TOvPGV7uEVbztp5n0VqPwVHxUs7H4n6xo9l4e8U6/DFJquk2ly3+jlUCqTIuNz7QCSBiun0mwt/A2lTpDNNJdSKGjaWfzFXPGMnkivAdH/AGifGWnXWm+d4b8WWHh6bEBuNR0w2sVuQMbcM24scnkjFdR8TPiXNaWsFtFIwN2oVMHP1wexPQVUsP8AvrQ6mU8fKNBxqqzR9EfslTnxz48laZo5dOjnWUqjHzDJAnyb8f8ALPLHAPUrX0prUMtxnHzZrH/Zm+DE3wx+CHh7SZYPKvltRcXgxlxNId7KT1OMgfhXolt4OeZtxU160JRp6I/LczxcsXUUrWSVvxvf8TgrPTJopNxHSt2wtZGA4rpz4LKqflP5UsHht4QeOKqeIuccKTSMkaWZUB7CnJpBJXjrW/Fo7BAMGpxYeWv3TkVyTq9i2rGNFoG88KMd6guPDC+aflFdPbwMRkr1oe0yxyprndZkOKZ/KczIcEGpUu12noGFc5NrXlPjIxVd/Ee6MncCe9fp7VjzFM7O3vYww3H5W4PsfWrFvfC3k2hhnhlPoRXAf8JL8mNxqaHxQROGyc9etJaMuTuj9Mv+CH3xxXwX+1fc+EppAmn+PtL86JCePtMWWyB6kBxX7BRabFxnrX83X7Lfxkb4VftF/B3xOspiXTvECW8rA4Gx3XIJ9MM1f0SD4oaddXhjhczPnO2Mbj+lfHcS0HHFKcF8S/E68DO9PXodL/ZkTcYBzXjH7dH7Wmm/sRfBQeKJrKLUdTv72LTNLsnYqs9xIcDOOcDrgda9Y0/xXE8iBoplLnABGGP4V8V/8FgvDLeO/iX+zdpt5uOnXHjqW8uYz/q5BBaPIit9GXP4V5VOhUhTlWqpqMVf1PWy+gsRiYU2t2eI/tIeAbnSPF99q9ttU6iftFwgGQsrckgd/m/GvHNW8SXPhaOC4OJJBKJNqA4GTk5HqT3NfUvx6RpbaSUjfIc+WAPvDv8Aj396+aPGthIz+dbNhkOPJf5RgYyQfXjpXlYGqqsFGe5+iYyhKlJyp7HXeJfj34ku/DNrPoUGpWeobTsMCecqt2BX+lef6Z8cP2s/GmotZyvqdppAl/fyQacqtsxgYzz0Wr3g39pJ/hrqJn3tGk6sZo5FAcnHIBPGe+RUd3/wUW1aXxFeR6fauLaWILG24BmY8Z5yM59K9CjhnFtRjch5g3Fc9Rq3Y6rxj8VtT/4QuLR9QivzdtzJ9sz5hYDqScZJNfQn/BL79kJ/j74tj+InicLceHfCt0LfTbZwSNUvUw3mMDx5cWQePvN7A18i+G/EusfGnWZ7jUI5RFNJiRv4rrIOAp6jqea/Y39hDw7p/wALP2W/CmmyvBbTzxPetF02+YxKj/vkLXX7JUY6bv8AA+ZzjHVKsG76N29T2bS/DyKoLdSck+tbFvoEZXgCqVp4gsXAxcRfnWlb+IbMAYni/wC+qhJdT51IhudAQLwOaz5tDCZrYm120fOLiL/vqoP7StZm4niP/AhSkl0C5lx6MuBmlk0pQOgrVjlt/wDntF/30KSV4WHEsZz/ALQrFxsTZMyYdMA7Ur6JvbOP0rUiijznzE/76qyIkIGGX86FFMFA/jGuta8wFs89aoPq5DEZ4I6VjPqZb+LvzXt37Fv/AAT4+Kn7evib7N4C0Eto9tL5d94g1Am30qwPcNLg+Y+P+WcYZvYda/SeZt6HjKFtzyc6riDczhQp5JOAK+wP2Hf+CNnxt/bVWz1a30hfBPgy5Kt/b/iCN4FnQ/xW9vjzZvYgKv8AtV+o/wCwH/wQT+FH7Jjafr2vWg+J/ju2Cy/2hq8A/s6wl/vW1ocoCD0eQu3GeK+87Q6fpy+W91JczAYPlDKoPQHpRezNo0b6s+Kv2af+CC3wL+C+m6dH4i0y++Jmt6e4uftmtzMlqswH3o7WMhFA7bix96+xYPB9loNhHb2Flb2kZXCpDGFHHGOK3/Ct/ps127GSVOMEFSam8R6k0NsXsolCQHI8wZ3Z4PHalOXNJXOinTjFWiji4NAeHWrCQrx5xRiR1ypx+tfPX/BXDwZPH+zz4Z8cWqFn+HHi2y1S4IGSlrJutpm9gBMCfpXv/wAQJrqDR471rp1e0vLafap2LtWZC3A7YzXW+Mfh/pHxP8GeIPCmuwJdaNr0E2nXsR/iikBUke44I9wK8/G4dVqUqT6qx6GDxDoVoVuzufnZ4tVPEuhLcQSGRGUOrAg9uoP0rxTXfDL3VxImzzmPzFWOA+TnrXqul+BtX/Z/+IOr/CzxO7PqPhtwlncsCF1KyOfJmX1yuAfQgjtWb4u8LNFfGSEFEwdpA6Hrivyl0J4eo4SWqP1qNSFeCqQd0z5k+Jvw9WO0nlEvkSxH7uwMvqK8s8I+ENY8Ua4LZvssFuG+9HF8xHtxxX03458By6nLgk7mOWULkH2rS+DHwRWDVWYwJuyCDs6CvVoYlxWrPNr4SM3oi38E/htb+EtF+1XIItNMiaeWRv42AJr9Nf2HDb/Gb9jbwTqms2as17ZMynBDRoXbYQw5HykYr4w8XfCKTXfCdn4RsMre+KpF09NnVVk/1j/8Bj3tn2r9Dvg54J/4Vb8OPD+i2QksrewtVggjTgLEihUBHTotfT8O3rSqVJLTb9T5fiiEKVKnSW97/ocB8RfgP4p0S5ln8K6pf6hbpzJYyuv2iD/dJ4cfrXl93438S6Pdtb3l9f2lwn3opodjj8DX1tqWtXa6np7qIVk2sjOFwW44z7UureHdE+LejNBqunW926ZVlYYkiPqrfeFdGPyD2nv4eXK+3T/gHjYLMoU/cr01Jd+v/BPkZviVr3bVp/8AvgU0fEjX16avMP8AgA/xr0n4mfsdato0stz4ckOp2nJ+yykLcx+wPR/0NeOanp1zod89re289pcxnDxTIUdfwNfFYynjcLLlrK3n0+8+qwsMBiFekk/Lr9xtj4peIU6avIfqn/16E+K/iZGyNXP4xn/GucyGo2A1w/W6r3Z1f2bhv5EdTH8Z/FMR41SM49Yz/jUyfHjxai4Go2//AH7P+NcgUwOtCrx1NL61MP7Nw38p+Pf/AASB/wCCQh/bBFn8SfiXMumfCyGdhYWC3Hl3XimSN9jgEHdFaq/ys/DOcquOWH74/Dz4f6b8NfAen6T4T0fS7DSNMhEFjYafCsVtZIB0VF4/qT1r59/Y1+DsP7O37Lvw38Hpbxy2/hrRY9Ov4QoxcB1DTtx387e1e7aC178N1ivbG4m1PQCMMr/NNZD/ANmT9RX6/Go9uh+cxoJa9TW0/wAUaidZGi6nMVa7Qy2ksY2LcgfeGOzrxlfSun0jTBbhwVAAbsOx9KzfiD4ZT4oeAzfaG6JrWnFdQsip6yJzx7MMqfrzV3wL4yh8Y+C7fVRhDNGBLH0Mcg4ZSO2CMVrcEtLl7REXS9algkHyOd6n2Nb2pIh0uUNyWOBj61xOlanLfXdw8kpeSIqwB6qrZ4+mcV095qIns7bqBI2T74FW1dkt20MT4j+Ep9Z+GupRQEi4NszIQO68j+VdRZaY/jDwNo3iSwlIj1WyimkjH8LlRuP/AH0DVuDy/wCzvLk/1bx7Tn3Fc98Lvi74U+Gv7PMI8R69puk2dhdXlshuJgJGRJ3xtUfMTg8ACsKl7opN20OP/bA/ZFt/2rfhTa31tNbaR4+8MKzabqbKOQOfKkPeN+AfQ8j3+BvCfjO41SXVNC8R2M+keLPDsxttTsJl2SwSA4BGfvA9QRwQRivZv21v2pL34xaOll4Xn1Oy8GW8gd5WUxzX0oPyvMoP+rH8K/ieenBaR+1mPiSkGl+K/CnhfXNct7T7JDqV8Hiu5kAwh+0RkOyjvknHXFeHmmUxxC5lpI+lyfMquFXJPWPbqv67HAarrOn213KZjtlLDhgMdfXtXa+BdW03wrpB1XULq2t7RSQuWGXOM4HcjFfNPwX+Keg/GD4l6housJN4a1rTrqa1ltZZzMjSRM/mRKzDk7eQG+8BkHPFfZPwH+CFn451MaxdvAvg7wnDFe3smMgiN/MjjyeN7nGR1xx3FfPVsmr06yw81q/y7n09LOaFSg8TF6L779vU7b4U+IdH+BVtc/Ef4gvFYavJbNH4X8P7g9/NGwP74xjmPzBtAL4wm498V9M/Bb4paj8X/hX4f8RapbW1nfajbB3its+Uu1ivy555r8/Pij4A1nxPqGp+MLq1NtazyPJbQszMbeLJKqSeSQO5r7o/Zp1WG7+APgYxZCw6XHGyldoDZJOPXrnNfoODwFPCUVTpn59meLniantaj1f4eR6bq4ybSQDDRtt/Cs+71ceH9djmI2w3Hysw7Htmrdzcb4Ezzhgagu7GLXLJreTo4IB9DWuxwI25NTnEQaOeQqcYyc1h+NvDGnePdPltdd0+C/iRC8chXbNH/uuOQf0p/g+9ZIXsbs/vbU7QT3HauhOliSwnYZYCM4HoawqQhJcs1dMqMpRfNF2fc+Nf2hPg14g+DenzazpNhP4h8PxKZJRCubyxXuXQffUf3l/ECvAT+1npaD5rOYD6Gv060ewF3m4fISBMc+vpXyv+2H+zZpeh3j+KdP0u1js7qQLfW8UIVYHY8SAAYAboffnvXxedcO06UHiMMtFuu3p/kfV5Tnk6k1QxG72f+Z81n9r/AENRh4ZQfoaQftgeHscpKDWlc+BNDuGObCH8UFVm+GegMc/Ybcf8AFfH8sezPqLyPo3whi78I6ReYyG8yKT2beSa67RtSfwu29l83TZeH7iLPfHpXnnwP1tNT0/VNBdh5yN9utAe+fvr+eD+Nd7oF8MeRP8ANHJ8rAj9DX63Td4pn5w0bFjdyfDfWYtQsJDJo124LIDkW7N6f7JpNOtYvDvxK1axtiBpviGH+1rVR92GXO2VB9T81ZkM/wDwid02nXZ83R735Y2PIiJ/hPt6VSvtXfR9R0YyFmbR9SSBn7m3m/d5+gYoa6YK5nKPU2/Dupbfijf2LH5Xs1yPfnmuuvLpHvLeFGz5UWW9ia8st9YNj+1fcWJJ/e6Wkq8+5FepabZrNqrEjgHJraL3MZrY09bv3Om+TG4ErLtUnsccV48n7HljrSm51y6e8mZy5TGE5Oa9G1G+a41lEXB+et95cW4DZ4AzSatZkqTWx5zo37NWh6HdtBNawTWco2iNlyp+tN1T9kD4f6xp0tvdeH7Mgt5kckS+XLA/95GHIP6GvS5ZRPZo/PydxT/tKJGWYcdaE2Nze9z8yP2yv+CRdvc/tFQ+I/CF1e6LJ4kIuhfW5EgtrmFVMjPF1YkBWXHUtivrP4MfCfVZ/hxo2k31qdN8O2eZorLIDXk4I3XNxj70rHJ2/dQYA6Zr23y7bxtqctrIoEVvCVLDhhvYcg9vu1u+LLiy8O+HNOVImwkbRxKxz0xiuqrXU1BOKvHS5hSjKEpWk7PWxweu/DLSPFehy6PcW6PazoY2UL2xXS+CfBlp4N8K6bpFkjR2mmxLDEueVUdKt+E7XMHmyINxGfpV/Tpi97LHjPH5VhOdzQvvZoLJ5GY5QZH5VBpCedFuycq3ak1CZorRl6Blo8PNtsnYDAB71D2uBH4mj+xX1vfx5wSI5cdx2P4Gt6wvpBp83zFkZOPfisNrpLoT202PKlBAP909jV/QZGj0VQ+QyZVvqKm3Qq2hsCZNL0GMSHp878d/euW1W1i8T+H50vUWa2vVaN0I6r/n+VHi7xZb22nRRzTBPtEhVeeSO1LdSiDwdEw45AH50oLXXqKSdjym9+D+i2ty8T2qZQ4+4ORVV/g9oLtk2kWf90V3PieDzIo7pen3H/oaxDP7/rXk1sHSjNrlX3HZDFVWr8z+8//Z" alt="Jalal Idrys">
+  <div class="hero-text">
+    <h1>Jalal Idrys</h1>
+    <div class="subtitle" data-de="Software Entwickler &amp; IT Systemtechniker" data-en="Software Developer &amp; IT Systems Technician" data-ar="مطوّر برمجيات وفني نظم تقنية معلومات">Software Entwickler &amp; IT Systemtechniker</div>
+    <p class="hero-about" data-de="Lösungsorientierter C#/.NET Full-Stack-Entwickler mit abgeschlossenem Informatik-Studium und fundierter internationaler wie heimischer Praxiserfahrung in der Softwareentwicklung.&lt;br&gt;&lt;br&gt;Mein Fokus liegt auf C#/.NET Core, Web-APIs, WPF/WinForms und MS-SQL-Datenbanken – stets geprägt von Clean Code, SOLID-Architekturen und dem gezielten Einsatz KI-gestützter Entwicklungstools. Meine Expertise habe ich erfolgreich in komplexen eHealth-Projekten sowie bei der Anbindung von ERP-Schnittstellen (BMD, Sage, Odoo) unter Beweis gestellt.&lt;br&gt;&lt;br&gt;Ergänzt durch eine LAP-zertifizierte Ausbildung in der System- und Netzwerktechnik (Hyper-V, Active Directory) verstehe ich Software stets im Gesamtsystem der zugrunde liegenden IT-Infrastruktur." data-en="Solution-oriented C#/.NET full-stack developer with a completed degree in computer science and solid international as well as domestic hands-on experience in software development.&lt;br&gt;&lt;br&gt;My focus is on C#/.NET Core, web APIs, WPF/WinForms and MS SQL databases – always shaped by clean code, SOLID architectures and the targeted use of AI-assisted development tools. I have successfully proven my expertise in complex eHealth projects as well as in connecting ERP interfaces (BMD, Sage, Odoo).&lt;br&gt;&lt;br&gt;Complemented by an LAP-certified qualification in systems and network technology (Hyper-V, Active Directory), I always understand software within the broader context of the underlying IT infrastructure." data-ar="مطوّر متكامل (Full-Stack) في C#/.NET يركّز على الحلول، حاصل على شهادة جامعية في علوم الحاسوب ويتمتع بخبرة عملية راسخة محليًا ودوليًا في تطوير البرمجيات.&lt;br&gt;&lt;br&gt;أُركّز على C#/.NET Core وواجهات الويب البرمجية وWPF/WinForms وقواعد بيانات MS SQL – مع الالتزام دائمًا بمبادئ الكود النظيف وبنى SOLID والاستخدام الموجّه لأدوات التطوير المدعومة بالذكاء الاصطناعي. أثبتّ خبرتي بنجاح في مشاريع eHealth المعقّدة وكذلك في ربط واجهات أنظمة ERP (<bdi>BMD</bdi>، <bdi>Sage</bdi>، <bdi>Odoo</bdi>).&lt;br&gt;&lt;br&gt;وتكملةً لذلك، أحمل مؤهلاً معتمدًا (LAP) في تقنية الأنظمة والشبكات (Hyper-V، Active Directory)، ما يجعلني أفهم البرمجيات دائمًا ضمن السياق الأوسع للبنية التحتية التقنية.">Lösungsorientierter C#/.NET Full-Stack-Entwickler mit abgeschlossenem Informatik-Studium und fundierter internationaler wie heimischer Praxiserfahrung in der Softwareentwicklung.<br><br>Mein Fokus liegt auf C#/.NET Core, Web-APIs, WPF/WinForms und MS-SQL-Datenbanken – stets geprägt von Clean Code, SOLID-Architekturen und dem gezielten Einsatz KI-gestützter Entwicklungstools. Meine Expertise habe ich erfolgreich in komplexen eHealth-Projekten sowie bei der Anbindung von ERP-Schnittstellen (BMD, Sage, Odoo) unter Beweis gestellt.<br><br>Ergänzt durch eine LAP-zertifizierte Ausbildung in der System- und Netzwerktechnik (Hyper-V, Active Directory) verstehe ich Software stets im Gesamtsystem der zugrunde liegenden IT-Infrastruktur.</p>
+  </div>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a class="nav-link" href="#home" data-de="Home" data-en="Home" data-ar="الرئيسية"><i class="fa fa-house"></i> Home</a>
+  <a class="nav-link" href="#ueber-mich" data-de="Über mich" data-en="About Me" data-ar="نبذة عني"><i class="fa fa-user"></i> Über mich</a>
+  <a class="nav-link" href="#services" data-de="Meine Services" data-en="My Services" data-ar="خدماتي"><i class="fa fa-toolbox"></i> Meine Services</a>
+  <a class="nav-link" href="#kontakt" data-de="Anfrage an mich schicken" data-en="Send me a request" data-ar="أرسل لي طلبًا"><i class="fa fa-paper-plane"></i> Anfrage an mich schicken</a>
+</nav>
+
+<div class="layout">
+
+  <main class="main full-width" id="lebenslauf">
+
+    <div class="section-card" id="services">
+      <div class="section-heading"><i class="fa fa-toolbox"></i> <span data-de="Unsere Services: Programmierung, Automatisierung &amp; Digital-Support" data-en="Our Services: Programming, Automation &amp; Digital Support" data-ar="خدماتنا: البرمجة والأتمتة والدعم الرقمي">Unsere Services: Programmierung, Automatisierung &amp; Digital-Support</span></div>
+      <div class="project-list">
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-code"></i> <span data-de="1. Software- &amp; Webentwicklung" data-en="1. Software &amp; Web Development" data-ar="١. تطوير البرمجيات والويب">1. Software- &amp; Webentwicklung</span></div>
+              <div class="project-desc" data-de="&lt;strong&gt;Maßgeschneiderte Software (C# / .NET):&lt;/strong&gt; Entwicklung individueller Unternehmenssoftware, Schnittstellen (REST APIs) und Verwaltungstools mit Datenbankanbindung, die perfekt auf Ihre Abläufe abgestimmt sind." data-en="&lt;strong&gt;Custom Software (C# / .NET):&lt;/strong&gt; Development of tailored business software, interfaces (REST APIs) and management tools with database integration, perfectly matched to your workflows." data-ar="&lt;strong&gt;برمجيات مخصّصة (C# / .NET):&lt;/strong&gt; تطوير برمجيات أعمال مخصّصة وواجهات ربط (REST APIs) وأدوات إدارة متصلة بقواعد بيانات، مصمّمة خصيصًا لتناسب سير عملك."><strong>Maßgeschneiderte Software (C# / .NET):</strong> Entwicklung individueller Unternehmenssoftware, Schnittstellen (REST APIs) und Verwaltungstools mit Datenbankanbindung, die perfekt auf Ihre Abläufe abgestimmt sind.</div>
+              <div class="project-desc" data-de="&lt;strong&gt;Websites &amp; Webanwendungen:&lt;/strong&gt; Konzeption, Programmierung und Bereitstellung moderner, schneller und benutzerfreundlicher Websites für Ihren professionellen Online-Auftritt." data-en="&lt;strong&gt;Websites &amp; Web Applications:&lt;/strong&gt; Design, programming and deployment of modern, fast and user-friendly websites for your professional online presence." data-ar="&lt;strong&gt;مواقع وتطبيقات ويب:&lt;/strong&gt; تصميم وبرمجة ونشر مواقع ويب حديثة وسريعة وسهلة الاستخدام لحضورك المهني على الإنترنت."><strong>Websites &amp; Webanwendungen:</strong> Konzeption, Programmierung und Bereitstellung moderner, schneller und benutzerfreundlicher Websites für Ihren professionellen Online-Auftritt.</div>
+          </div>
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-gears"></i> <span data-de="2. Automatisierung &amp; Prozessoptimierung" data-en="2. Automation &amp; Process Optimization" data-ar="٢. الأتمتة وتحسين العمليات">2. Automatisierung &amp; Prozessoptimierung</span></div>
+              <div class="project-desc" data-de="Smarte Software-Lösungen aus über 5 Jahren Entwicklungserfahrung:" data-en="Smart software solutions from over 5 years of development experience:" data-ar="حلول برمجية ذكية مستندة إلى أكثر من 5 سنوات من الخبرة في التطوير:">Smarte Software-Lösungen aus über 5 Jahren Entwicklungserfahrung:</div>
+              <div class="project-desc" data-de="&lt;strong&gt;Abläufe intelligent automatisieren:&lt;/strong&gt; Wiederkehrende, manuelle Aufgaben werden digital automatisiert – das spart täglich wertvolle Zeit und senkt Ihre Betriebskosten nachhaltig." data-en="&lt;strong&gt;Intelligently automate workflows:&lt;/strong&gt; Recurring, manual tasks are automated digitally – saving valuable time every day and sustainably reducing your operating costs." data-ar="&lt;strong&gt;أتمتة ذكية للعمليات:&lt;/strong&gt; يتم أتمتة المهام اليدوية المتكرّرة رقميًا – ما يوفّر وقتًا ثمينًا يوميًا ويخفّض تكاليف التشغيل بشكل مستدام."><strong>Abläufe intelligent automatisieren:</strong> Wiederkehrende, manuelle Aufgaben werden digital automatisiert – das spart täglich wertvolle Zeit und senkt Ihre Betriebskosten nachhaltig.</div>
+              <div class="project-desc" data-de="&lt;strong&gt;Fehler minimieren &amp; Qualität sichern:&lt;/strong&gt; Durch durchdachten Code und erprobte Logiken arbeiten Ihre automatischen Abläufe absolut präzise, zuverlässig und fehlerfrei." data-en="&lt;strong&gt;Minimize errors &amp; ensure quality:&lt;/strong&gt; Thanks to well-thought-out code and proven logic, your automated processes work with absolute precision, reliability and freedom from errors." data-ar="&lt;strong&gt;تقليل الأخطاء وضمان الجودة:&lt;/strong&gt; بفضل كود مدروس ومنطق مُجرَّب، تعمل عملياتك الآلية بدقة وموثوقية تامة وخالية من الأخطاء."><strong>Fehler minimieren &amp; Qualität sichern:</strong> Durch durchdachten Code und erprobte Logiken arbeiten Ihre automatischen Abläufe absolut präzise, zuverlässig und fehlerfrei.</div>
+              <div class="project-desc" data-de="&lt;strong&gt;Effiziente Vorlagen &amp; Schablonen:&lt;/strong&gt; Passgenaue Projektschablonen und Skripte für ein spürbar schnelleres und strukturiertes Arbeiten im Alltag." data-en="&lt;strong&gt;Efficient templates &amp; blueprints:&lt;/strong&gt; Custom-fit project templates and scripts for noticeably faster and more structured everyday work." data-ar="&lt;strong&gt;قوالب ونماذج فعّالة:&lt;/strong&gt; قوالب مشاريع وسكربتات مصمّمة خصيصًا لعمل يومي أسرع وأكثر تنظيمًا بشكل ملحوظ."><strong>Effiziente Vorlagen &amp; Schablonen:</strong> Passgenaue Projektschablonen und Skripte für ein spürbar schnelleres und strukturiertes Arbeiten im Alltag.</div>
+          </div>
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-file-signature"></i> <span data-de="3. Digitale Antrags- &amp; Formular-Hilfe (Online-Services)" data-en="3. Digital Application &amp; Form Assistance (Online Services)" data-ar="٣. المساعدة في الطلبات والنماذج الرقمية (خدمات عبر الإنترنت)">3. Digitale Antrags- &amp; Formular-Hilfe (Online-Services)</span></div>
+              <div class="project-desc" data-de="&lt;strong&gt;Formulare einfach erklärt:&lt;/strong&gt; Verständliche Erklärung komplexer amtlicher oder technischer Formulare – ganz ohne kompliziertes Behördendeutsch." data-en="&lt;strong&gt;Forms explained simply:&lt;/strong&gt; Clear explanations of complex official or technical forms – without complicated bureaucratic language." data-ar="&lt;strong&gt;شرح النماذج ببساطة:&lt;/strong&gt; شرح واضح للنماذج الرسمية أو التقنية المعقّدة – دون لغة بيروقراطية معقّدة."><strong>Formulare einfach erklärt:</strong> Verständliche Erklärung komplexer amtlicher oder technischer Formulare – ganz ohne kompliziertes Behördendeutsch.</div>
+              <div class="project-desc" data-de="&lt;strong&gt;Schritt-für-Schritt-Begleitung:&lt;/strong&gt; Persönliche Online-Unterstützung beim korrekten Ausfüllen und Einreichen digitaler Anträge (z. B. per Bildschirmfreigabe)." data-en="&lt;strong&gt;Step-by-step guidance:&lt;/strong&gt; Personal online support for correctly filling out and submitting digital applications (e.g. via screen sharing)." data-ar="&lt;strong&gt;مرافقة خطوة بخطوة:&lt;/strong&gt; دعم شخصي عبر الإنترنت لملء وتقديم الطلبات الرقمية بشكل صحيح (مثلاً عبر مشاركة الشاشة)."><strong>Schritt-für-Schritt-Begleitung:</strong> Persönliche Online-Unterstützung beim korrekten Ausfüllen und Einreichen digitaler Anträge (z. B. per Bildschirmfreigabe).</div>
+              <div class="project-desc" data-de="&lt;strong&gt;Sicherer Dokumenten-Upload:&lt;/strong&gt; Hilfestellung beim passenden Scannen, Formatieren und Hochladen aller benötigten Nachweise." data-en="&lt;strong&gt;Secure document upload:&lt;/strong&gt; Assistance with scanning, formatting and uploading all required documents correctly." data-ar="&lt;strong&gt;رفع مستندات آمن:&lt;/strong&gt; مساعدة في مسح وتنسيق ورفع جميع المستندات المطلوبة بشكل صحيح."><strong>Sicherer Dokumenten-Upload:</strong> Hilfestellung beim passenden Scannen, Formatieren und Hochladen aller benötigten Nachweise.</div>
+          </div>
+
+      </div>
+    </div>
+
+
+    <!-- Projekte -->
+    <div class="section-card" id="projekte">
+      <div class="section-heading"><i class="fa fa-diagram-project"></i> <span data-de="Projekte" data-en="Projects" data-ar="المشاريع">Projekte</span></div>
+      <div class="project-list">
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-notes-medical"></i> <span data-de="Patient Karteikarte System – Desktop-Anwendung" data-en="Patient Record System – Desktop Application" data-ar="نظام سجلات المرضى – تطبيق سطح مكتب">Patient Karteikarte System – Desktop-Anwendung</span></div>
+              <div class="project-desc" data-de="Desktop-Anwendung zur digitalen Verwaltung von Patientendaten mit dynamischer HTML-Karteikarte in WebView2, interaktiven CRUD-Dialogen und Clean Architecture." data-en="Desktop application for digitally managing patient data, featuring a dynamic HTML patient record rendered in WebView2, interactive CRUD dialogs and a clean architecture design." data-ar="تطبيق سطح مكتب لإدارة بيانات المرضى رقميًا، يتضمّن سجلًا مريضًا ديناميكيًا بصيغة HTML معروضًا عبر WebView2، وحوارات CRUD تفاعلية، وتصميمًا وفق Clean Architecture.">Desktop-Anwendung zur digitalen Verwaltung von Patientendaten mit dynamischer HTML-Karteikarte in WebView2, interaktiven CRUD-Dialogen und Clean Architecture.</div>
+              <div class="tags">
+                  <span class="tag">.NET 8</span><span class="tag">WPF</span><span class="tag">ASP.NET Core Minimal API</span><span class="tag">SQLite</span><span class="tag">WebView2</span>
+              </div>
+          </div>
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-list-check"></i> <span data-de="Task-Manager – Full-Stack Anwendung" data-en="Task Manager – Full-Stack Application" data-ar="مدير المهام – تطبيق متكامل (Full-Stack)">Task-Manager – Full-Stack Anwendung</span></div>
+              <div class="project-desc" data-de="Eigenständig entwickelte Anwendung zur Verwaltung von Aufgaben mit REST API im Backend und WPF-Oberfläche im Frontend. Versionsverwaltung über Git, laufende Erweiterung als privates Weiterbildungsprojekt." data-en="Self-developed application for task management with a REST API backend and a WPF frontend. Version control via Git, continuously extended as a personal learning project." data-ar="تطبيق طوّرته بنفسي لإدارة المهام مع واجهة برمجية خلفية REST API وواجهة أمامية WPF. يتم التحكم بالإصدارات عبر Git، ويُطوَّر باستمرار كمشروع تعلّم شخصي.">Eigenständig entwickelte Anwendung zur Verwaltung von Aufgaben mit REST API im Backend und WPF-Oberfläche im Frontend. Versionsverwaltung über Git, laufende Erweiterung als privates Weiterbildungsprojekt.</div>
+              <div class="tags">
+                  <span class="tag">C# .NET</span><span class="tag">REST API</span><span class="tag">WPF</span><span class="tag">Git</span>
+              </div>
+          </div>
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-database"></i> <span data-de="Medizinische Datenbanken &amp; Web-APIs" data-en="Medical Databases &amp; Web APIs" data-ar="قواعد بيانات طبية وواجهات برمجية على الويب">Medizinische Datenbanken &amp; Web-APIs</span></div>
+              <div class="project-desc" data-de="Konzeption und Entwicklung von Windows-Anwendungen und Datenbanken zur Verwaltung medizinischer Daten bei Syncomp Data System. Implementierung von Web-APIs zur sicheren Verarbeitung dieser Daten." data-en="Design and development of Windows applications and databases for managing medical data at Syncomp Data System. Implementation of web APIs for secure processing of this data." data-ar="تصميم وتطوير تطبيقات ويندوز وقواعد بيانات لإدارة البيانات الطبية لدى شركة Syncomp Data System. تنفيذ واجهات برمجية على الويب لمعالجة آمنة لهذه البيانات.">Konzeption und Entwicklung von Windows-Anwendungen und Datenbanken zur Verwaltung medizinischer Daten bei Syncomp Data System. Implementierung von Web-APIs zur sicheren Verarbeitung dieser Daten.</div>
+              <div class="tags">
+                  <span class="tag">C# .NET Core</span><span class="tag">MSSQL Server</span><span class="tag">REST API</span>
+              </div>
+          </div>
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-plug"></i> <span data-de="Schnittstellen zu BMD, Sage &amp; Odoo" data-en="Interfaces to BMD, Sage &amp; Odoo" data-ar="واجهات ربط مع <bdi>BMD</bdi>، <bdi>Sage</bdi>، <bdi>Odoo</bdi>">Schnittstellen zu BMD, Sage &amp; Odoo</span></div>
+              <div class="project-desc" data-de="Entwicklung von Schnittstellen zur Anbindung gängiger Buchhaltungs- und ERP-Systeme (BMD, Sage, Odoo) an bestehende Unternehmensanwendungen." data-en="Development of interfaces connecting common accounting and ERP systems (BMD, Sage, Odoo) to existing business applications." data-ar="تطوير واجهات ربط تصل أنظمة المحاسبة وتخطيط الموارد الشائعة (<bdi>BMD</bdi>، <bdi>Sage</bdi>، <bdi>Odoo</bdi>) بتطبيقات الأعمال القائمة.">Entwicklung von Schnittstellen zur Anbindung gängiger Buchhaltungs- und ERP-Systeme (BMD, Sage, Odoo) an bestehende Unternehmensanwendungen.</div>
+              <div class="tags">
+                  <span class="tag">C# .NET</span><span class="tag">ASP.NET Core Minimal API</span><span class="tag">BMD</span><span class="tag">Sage</span><span class="tag">Odoo</span>
+              </div>
+          </div>
+
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-globe"></i> <span data-de="Webentwicklung mit PHP &amp; MySQL" data-en="Web Development with PHP &amp; MySQL" data-ar="تطوير الويب باستخدام PHP وMySQL">Webentwicklung mit PHP &amp; MySQL</span></div>
+              <div class="project-desc" data-de="Verwaltung und Weiterentwicklung von Websites auf Basis von PHP und MySQL." data-en="Management and further development of websites based on PHP and MySQL." data-ar="إدارة وتطوير مواقع ويب مبنية على PHP وMySQL.">Verwaltung und Weiterentwicklung von Websites auf Basis von PHP und MySQL.</div>
+              <div class="tags">
+                  <span class="tag">PHP</span><span class="tag">MySQL</span>
+              </div>
+          </div>
+          <div class="project-item">
+              <div class="project-title"><i class="fa fa-server"></i> <span data-de="IT Support Verwaltungstool" data-en="IT Support Management Tool" data-ar="أداة إدارة الدعم الفني">IT Support Verwaltungstool</span></div>
+              <div class="project-desc" data-de="Schlanke Webanwendung zur zentralen Verwaltung von Kunden, Standorten, Hardwareassets und Zugangsdaten. Ein einziger Prozess liefert Backend (.NET 8 Web API mit SQLite) und Frontend (reines HTML/CSS/JS) gemeinsam aus. Als PWA installierbar, inkl. Etikettendruck (QR/Barcode) und Audit-Log." data-en="Lightweight web application for central management of clients, locations, hardware assets, and credentials. A single process serves both the backend (.NET 8 Web API with SQLite) and frontend (pure HTML/CSS/JS). Installable as a PWA, featuring label printing (QR/Barcode) and audit logging." data-ar="تطبيق ويب خفيف لإدارة مركزية للعملاء والمواقع وأصول الأجهزة وبيانات الدخول. تشغّل عملية واحدة كلًا من الواجهة الخلفية (.NET 8 Web API مع SQLite) والواجهة الأمامية (HTML/CSS/JS خالص). قابل للتثبيت كتطبيق ويب تقدّمي (PWA)، ويتضمّن طباعة ملصقات (QR/باركود) وسجل تدقيق.">Schlanke Webanwendung zur zentralen Verwaltung von Kunden, Standorten, Hardwareassets und Zugangsdaten. Ein einziger Prozess liefert Backend (.NET 8 Web API mit SQLite) und Frontend (reines HTML/CSS/JS) gemeinsam aus. Als PWA installierbar, inkl. Etikettendruck (QR/Barcode) und Audit-Log.</div>
+              <div class="tags">
+                  <span class="tag">C# .NET 8</span><span class="tag">ASP.NET Core Web API</span><span class="tag">SQLite</span><span class="tag">Vanilla JS</span><span class="tag">PWA</span>
+              </div>
+          </div>
+      </div>
+    </div>
+
+
+
+    <!-- Kontakt -->
+    <div class="section-card" id="kontakt">
+      <div class="section-heading"><i class="fa fa-address-card"></i> <span data-de="Kontakt" data-en="Contact" data-ar="التواصل">Kontakt</span></div>
+      <p class="project-desc" data-de="Sie möchten Kontakt aufnehmen? Einfach das Formular ausfüllen – Ihre Anfrage wird direkt per E-Mail übermittelt." data-en="Would you like to get in touch? Just fill out the form – your inquiry will be sent directly by email." data-ar="هل ترغب في التواصل؟ ما عليك سوى تعبئة النموذج – وسيتم إرسال طلبك مباشرة عبر البريد الإلكتروني.">Sie möchten Kontakt aufnehmen? Einfach das Formular ausfüllen – Ihre Anfrage wird direkt per E-Mail übermittelt.</p>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="cf-name" data-de="Ihr Name" data-en="Your Name" data-ar="اسمك">Ihr Name</label>
+          <input type="text" id="cf-name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="cf-email" data-de="Ihre E-Mail-Adresse" data-en="Your Email Address" data-ar="بريدك الإلكتروني">Ihre E-Mail-Adresse</label>
+          <input type="email" id="cf-email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="cf-message" data-de="Ihre Nachricht" data-en="Your Message" data-ar="رسالتك">Ihre Nachricht</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn-send"><i class="fa fa-paper-plane"></i> <span data-de="Anfrage senden" data-en="Send Inquiry" data-ar="إرسال الطلب">Anfrage senden</span></button>
+        <div class="form-status" id="cf-status"></div>
+      </form>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <bdi>&copy; 2026 by Jalal Idrys</bdi>
+</footer>
+
+<script>
+  function animateBars() {
+    document.querySelectorAll('.lang-fill').forEach(el => {
+      setTimeout(() => { el.style.width = el.dataset.width + '%'; }, 200);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', animateBars);
+  } else {
+    animateBars();
+  }
+
+  // Toggle switcher style on scroll
+  const switcher = document.querySelector('.lang-switcher');
+  const hero = document.querySelector('.hero');
+
+  function updateSwitcher() {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const scrolled = heroBottom < 60;
+    switcher.classList.toggle('scrolled', scrolled);
+    switcher.style.top = scrolled ? '18px' : '18px';
+  }
+  window.addEventListener('scroll', updateSwitcher, { passive: true });
+  updateSwitcher();
+
+  function toggleDark() {
+    const isDark = document.body.classList.toggle('dark');
+    document.getElementById('btn-dark').textContent = isDark ? '🌙' : '☀️';
+    localStorage.setItem('cv-dark', isDark ? '1' : '0');
+  }
+
+  // Restore dark mode preference
+  if (localStorage.getItem('cv-dark') === '1') {
+    document.body.classList.add('dark');
+    document.getElementById('btn-dark').textContent = '🌙';
+  }
+
+  // Kontaktformular: Anfrage per E-Mail versenden (Adresse steht nur hier, nicht sichtbar auf der Seite)
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const senderEmail = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+      // E-Mail-Adressen leicht verschleiert, um simples Scraping durch Bots zu erschweren
+      const user = 'jalal.idrys';
+      const recipients = [user + '@' + 'gmail.com', user + '@' + 'outlook.com'].join(',');
+
+      const subject = encodeURIComponent('Kontaktanfrage von ' + name);
+      const body = encodeURIComponent(
+        message + '\n\n---\nAbsender: ' + name + '\nE-Mail: ' + senderEmail
+      );
+
+      window.location.href = 'mailto:' + recipients + '?subject=' + subject + '&body=' + body;
+
+      const status = document.getElementById('cf-status');
+      const currentLang = document.documentElement.lang;
+      const statusMessages = {
+        de: 'Ihr E-Mail-Programm sollte sich jetzt mit der vorbereiteten Nachricht öffnen.',
+        en: 'Your email app should now open with your message ready to send.',
+        ar: 'من المفترض أن يفتح الآن برنامج البريد الإلكتروني لديك مع رسالتك الجاهزة للإرسال.'
+      };
+      status.textContent = statusMessages[currentLang] || statusMessages.de;
+    });
+  }
+
+  function setLang(lang) {
+    // Update button states
+    document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+
+    // Update all translatable elements (fall back to German if an Arabic string is missing)
+    document.querySelectorAll('[data-de][data-en]').forEach(el => {
+      const value = el.getAttribute('data-' + lang) || el.getAttribute('data-de');
+      el.innerHTML = value;
+    });
+
+    // Update html lang + text direction
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('rtl', lang === 'ar');
+
+    // Update page title
+    const titles = { de: 'Jalal Idrys – Lebenslauf', en: 'Jalal Idrys – CV', ar: 'جلال إدريس – السيرة الذاتية' };
+    document.title = titles[lang] || titles.de;
+
+    localStorage.setItem('cv-lang', lang);
+  }
+
+  // Restore saved language preference
+  const savedLang = localStorage.getItem('cv-lang');
+  if (savedLang && savedLang !== 'de') {
+    setLang(savedLang);
+  }
+</script>
+</body>
+</html>
